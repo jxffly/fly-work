@@ -1,0 +1,52 @@
+# 两个可执行 JAR 都会从当前工作目录加载此文件。
+spring:
+  config:
+    import: "optional:file:${user.home}/.areon-order-engine/tokens.properties"
+  threads:
+    virtual:
+      enabled: true
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+server:
+  address: 127.0.0.1
+  shutdown: graceful
+  tomcat:
+    max-connections: 2048
+    accept-count: 128
+    connection-timeout: 5s
+
+trading:
+  access-log:
+    # REMOVE 全部替换为六个星号。PARTIAL 保留首尾各两个字符。
+    mask-mode: REMOVE
+  cluster:
+    hosts:
+      - 127.0.0.1
+      - 127.0.0.1
+      - 127.0.0.1
+    base-port: 31000
+
+  # 角色开关由每个 JAR 内置的 application.yml 指定。
+  client:
+    egress: 127.0.0.1:0
+    queue-capacity: 1024
+    max-in-flight: 128
+    request-timeout: 5s
+    connect-timeout: 3s
+    reconnect-delay: 500ms
+    # 首笔订单生效。已初始化的集群通过管理接口更新。
+    initial-snapshot-seconds: 60
+
+  node:
+    directory: ./state
+    sync-level: 2
+    term-length: 16m
+
+logging:
+  file:
+    path: ./logs
+  level:
+    root: INFO
+    com.example.aeron.spring: INFO
+    access: INFO

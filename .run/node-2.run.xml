@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration name="node-2" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <option name="ACTIVE_PROFILES" value="node-2" />
+    <module name="node" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.aeron.spring.node.NodeApplication" />
+    <option name="VM_PARAMETERS" value="--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

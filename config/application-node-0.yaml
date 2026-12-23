@@ -1,0 +1,5 @@
+server:
+  port: 8190
+trading:
+  node:
+    id: 0

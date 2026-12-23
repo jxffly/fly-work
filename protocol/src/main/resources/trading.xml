@@ -1,0 +1,98 @@
+<sbe:messageSchema xmlns:sbe="http://fixprotocol.io/2016/sbe"
+  package="com.example.aeron.spring.wire" id="42" version="1" byteOrder="littleEndian">
+  <types>
+    <composite name="messageHeader">
+      <type name="blockLength" primitiveType="uint16"/>
+      <type name="templateId" primitiveType="uint16"/>
+      <type name="schemaId" primitiveType="uint16"/>
+      <type name="version" primitiveType="uint16"/>
+    </composite>
+    <enum name="Side" encodingType="uint8">
+      <validValue name="BUY">1</validValue>
+      <validValue name="SELL">2</validValue>
+    </enum>
+    <enum name="OrderType" encodingType="uint8">
+      <validValue name="LIMIT">1</validValue>
+      <validValue name="MARKET">2</validValue>
+    </enum>
+    <enum name="TimeInForce" encodingType="uint8">
+      <validValue name="GTC">1</validValue>
+      <validValue name="IOC">2</validValue>
+      <validValue name="FOK">3</validValue>
+    </enum>
+    <enum name="Action" encodingType="uint8">
+      <validValue name="PLACE">1</validValue>
+      <validValue name="STATUS">2</validValue>
+      <validValue name="CONFIGURE">3</validValue>
+      <validValue name="SNAPSHOT">4</validValue>
+    </enum>
+    <enum name="Result" encodingType="uint8">
+      <validValue name="CREATED">1</validValue>
+      <validValue name="DUPLICATE">2</validValue>
+      <validValue name="CONFLICT">3</validValue>
+      <validValue name="OK">4</validValue>
+      <validValue name="ACCEPTED">5</validValue>
+      <validValue name="BUSY">6</validValue>
+      <validValue name="INVALID">7</validValue>
+      <validValue name="CANCELLED">8</validValue>
+      <validValue name="ALREADY_CANCELLED">9</validValue>
+      <validValue name="NOT_FOUND">10</validValue>
+    </enum>
+  </types>
+  <sbe:message name="LegacyCommand" id="10">
+    <field name="correlationId" id="1" type="int64"/>
+    <field name="action" id="2" type="Action"/>
+    <field name="seconds" id="3" type="int32"/>
+    <field name="orderId" id="4" type="int64"/>
+    <field name="memberId" id="5" type="int64"/>
+    <field name="symbolId" id="6" type="int64"/>
+    <field name="price" id="7" type="int64"/>
+    <field name="quantity" id="8" type="int64"/>
+    <field name="timestamp" id="9" type="int64"/>
+    <field name="side" id="10" type="Side"/>
+    <field name="orderType" id="11" type="OrderType"/>
+    <field name="timeInForce" id="12" type="TimeInForce"/>
+  </sbe:message>
+  <sbe:message name="OrderReport" id="11">
+    <field name="correlationId" id="1" type="int64"/>
+    <field name="orderId" id="2" type="int64"/>
+    <field name="result" id="3" type="Result"/>
+    <field name="count" id="4" type="int32"/>
+    <field name="seconds" id="5" type="int32"/>
+    <field name="position" id="6" type="int64"/>
+  </sbe:message>
+  <sbe:message name="Checkpoint" id="12">
+    <field name="count" id="1" type="int32"/>
+    <field name="seconds" id="2" type="int32"/>
+    <field name="timer" id="3" type="int64"/>
+    <field name="position" id="4" type="int64"/>
+  </sbe:message>
+  <sbe:message name="NewOrder" id="20">
+    <field name="correlationId" id="1" type="int64"/>
+    <field name="initialSnapshotSeconds" id="2" type="int32"/>
+    <field name="orderId" id="4" type="int64"/>
+    <field name="memberId" id="5" type="int64"/>
+    <field name="symbolId" id="6" type="int64"/>
+    <field name="price" id="7" type="int64"/>
+    <field name="quantity" id="8" type="int64"/>
+    <field name="timestamp" id="9" type="int64"/>
+    <field name="side" id="10" type="Side"/>
+    <field name="orderType" id="11" type="OrderType"/>
+    <field name="timeInForce" id="12" type="TimeInForce"/>
+  </sbe:message>
+  <sbe:message name="CancelOrder" id="21">
+    <field name="correlationId" id="1" type="int64"/>
+    <field name="orderId" id="2" type="int64"/>
+    <field name="memberId" id="3" type="int64"/>
+  </sbe:message>
+  <sbe:message name="QueryStatus" id="22">
+    <field name="correlationId" id="1" type="int64"/>
+  </sbe:message>
+  <sbe:message name="SnapshotConfig" id="23">
+    <field name="correlationId" id="1" type="int64"/>
+    <field name="seconds" id="2" type="int32"/>
+  </sbe:message>
+  <sbe:message name="TakeSnapshot" id="24">
+    <field name="correlationId" id="1" type="int64"/>
+  </sbe:message>
+</sbe:messageSchema>

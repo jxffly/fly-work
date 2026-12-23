@@ -1,0 +1,45 @@
+@baseUrl = http://127.0.0.1:8180
+
+### 查询集群状态，不传 Body
+GET {{baseUrl}}/cluster/status
+Authorization: Bearer {{$env.ADMIN_TOKEN}}
+
+### 自动快照，单位为秒，范围 0 到 86400。0 表示停用。
+PUT {{baseUrl}}/cluster/snapshot/auto
+Authorization: Bearer {{$env.ADMIN_TOKEN}}
+Content-Type: application/json
+
+{
+  "intervalSeconds": 30
+}
+
+### 手动快照，不传 Body
+POST {{baseUrl}}/cluster/snapshot
+Authorization: Bearer {{$env.ADMIN_TOKEN}}
+
+### 订单示例，重复提交请保持所有字段一致
+POST {{baseUrl}}/orders
+Authorization: Bearer {{$env.ORDER_TOKEN}}
+Content-Type: application/json
+
+{
+  "orderId": 10001,
+  "memberId": 9,
+  "symbolId": 7,
+  "price": 1200,
+  "quantity": 10,
+  "timestamp": 1780000000000,
+  "side": "BUY",
+  "orderType": "LIMIT",
+  "timeInForce": "GTC"
+}
+
+### 撤销已提交的订单
+POST {{baseUrl}}/orders/cancel
+Authorization: Bearer {{$env.ORDER_TOKEN}}
+Content-Type: application/json
+
+{
+  "orderId": 10001,
+  "memberId": 9
+}

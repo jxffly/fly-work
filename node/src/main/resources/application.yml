@@ -1,0 +1,24 @@
+spring:
+  application.name: trading-node
+  threads.virtual.enabled: true
+  lifecycle.timeout-per-shutdown-phase: 20s
+server:
+  address: 127.0.0.1
+  port: 8190
+  shutdown: graceful
+  tomcat:
+    max-connections: 2048
+    accept-count: 128
+    connection-timeout: 5s
+trading:
+  access:
+    enabled: true
+    admin-token: ${ADMIN_TOKEN:}
+  node:
+    enabled: true
+    directory: ./state
+    sync-level: 2
+    term-length: 16m
+  cluster:
+    base-port: 31000
+    hosts: [127.0.0.1, 127.0.0.1, 127.0.0.1]

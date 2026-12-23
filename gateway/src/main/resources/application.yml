@@ -1,0 +1,29 @@
+spring:
+  application.name: trading-gateway
+  threads.virtual.enabled: true
+  lifecycle.timeout-per-shutdown-phase: 20s
+server:
+  address: 127.0.0.1
+  port: 8180
+  shutdown: graceful
+  tomcat:
+    max-connections: 2048
+    accept-count: 128
+    connection-timeout: 5s
+trading:
+  access:
+    enabled: true
+    admin-token: ${ADMIN_TOKEN:}
+    order-token: ${ORDER_TOKEN:}
+  client:
+    enabled: true
+    egress: 127.0.0.1:0
+    queue-capacity: 1024
+    max-in-flight: 128
+    request-timeout: 5s
+    connect-timeout: 3s
+    reconnect-delay: 500ms
+    initial-snapshot-seconds: 60
+  cluster:
+    base-port: 31000
+    hosts: [127.0.0.1, 127.0.0.1, 127.0.0.1]

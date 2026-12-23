@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+    <Properties>
+        <Property name="dir">${spring:logging.file.path:-./logs}</Property>
+        <Property name="service">node-${spring:trading.node.id:-unassigned}</Property>
+        <Property name="pattern">%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [${service}] [%thread] %class{1} - %msg%n%throwable</Property>
+        <Property name="accessPattern">%d{yyyy-MM-dd'T'HH:mm:ss.SSS'Z'}{UTC}|${service}|http_access|%level|%msg%n</Property>
+        <Property name="dataPattern">%d{yyyy-MM-dd'T'HH:mm:ss.SSS'Z'}{UTC}|${service}|%msg%n</Property>
+    </Properties>
+    <Appenders>
+        <Console name="AccessConsole" target="SYSTEM_OUT">
+            <PatternLayout charset="UTF-8" pattern="${accessPattern}" alwaysWriteExceptions="false"/>
+        </Console>
+        <RollingFile name="Access" fileName="${dir}/${service}/access.log"
+                     filePattern="${dir}/${service}/archive/access-%d{yyyy-MM-dd}-%i.log.gz">
+            <PatternLayout charset="UTF-8" pattern="${accessPattern}" alwaysWriteExceptions="false"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+                <SizeBasedTriggeringPolicy size="100 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy fileIndex="nomax">
+                <Delete basePath="${dir}/${service}/archive" maxDepth="1">
+                    <IfFileName glob="access-*.log.gz">
+                        <IfLastModified age="P30D"/>
+                    </IfFileName>
+                </Delete>
+            </DefaultRolloverStrategy>
+        </RollingFile>
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout charset="UTF-8" pattern="${pattern}"/>
+        </Console>
+        <RollingFile name="File" fileName="${dir}/${service}/server.log"
+                     filePattern="${dir}/${service}/archive/server-%d{yyyy-MM-dd}-%i.log.gz">
+            <PatternLayout charset="UTF-8" pattern="${pattern}"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+                <SizeBasedTriggeringPolicy size="100 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy fileIndex="nomax">
+                <Delete basePath="${dir}/${service}/archive" maxDepth="1">
+                    <IfFileName glob="server-*.log.gz">
+                        <IfLastModified age="P30D"/>
+                    </IfFileName>
+                </Delete>
+            </DefaultRolloverStrategy>
+        </RollingFile>
+        <Console name="DataConsole" target="SYSTEM_OUT">
+            <PatternLayout charset="UTF-8" pattern="${dataPattern}"/>
+        </Console>
+        <RollingFile name="Data" fileName="${dir}/${service}/data.log"
+                     filePattern="${dir}/${service}/archive/data-%d{yyyy-MM-dd}-%i.log.gz">
+            <PatternLayout charset="UTF-8" pattern="${dataPattern}"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+                <SizeBasedTriggeringPolicy size="100 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy fileIndex="nomax">
+                <Delete basePath="${dir}/${service}/archive" maxDepth="1">
+                    <IfFileName glob="data-*.log.gz">
+                        <IfLastModified age="P30D"/>
+                    </IfFileName>
+                </Delete>
+            </DefaultRolloverStrategy>
+        </RollingFile>
+    </Appenders>
+    <Loggers>
+        <Logger name="access" level="info" additivity="false">
+            <AppenderRef ref="AccessConsole"/>
+            <AppenderRef ref="Access"/>
+        </Logger>
+        <Logger name="data" level="info" additivity="false">
+            <AppenderRef ref="DataConsole"/>
+            <AppenderRef ref="Data"/>
+        </Logger>
+        <Root level="info">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="File"/>
+        </Root>
+    </Loggers>
+</Configuration>

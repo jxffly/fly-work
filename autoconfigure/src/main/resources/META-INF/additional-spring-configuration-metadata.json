@@ -1,0 +1,22 @@
+{
+  "properties": [
+    {
+      "name": "trading.client.enabled",
+      "type": "java.lang.Boolean",
+      "defaultValue": false,
+      "description": "Enable trading client auto-configuration."
+    },
+    {
+      "name": "trading.node.enabled",
+      "type": "java.lang.Boolean",
+      "defaultValue": false,
+      "description": "Enable trading node auto-configuration."
+    },
+    {
+      "name": "trading.access.enabled",
+      "type": "java.lang.Boolean",
+      "defaultValue": false,
+      "description": "Enable trading access auto-configuration."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+server:
+  port: 8191
+trading:
+  node:
+    id: 1

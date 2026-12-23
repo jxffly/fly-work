@@ -1,0 +1,2 @@
+com.example.aeron.spring.autoconfigure.TradingAutoConfiguration
+com.example.aeron.spring.autoconfigure.AccessAutoConfiguration

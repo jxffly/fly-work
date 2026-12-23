@@ -1,0 +1,26 @@
+# 仅用于隔离演练。数据目录由 run.ps1 为每次运行单独创建。
+trading:
+  cluster:
+    hosts: [127.0.0.1, 127.0.0.1, 127.0.0.1]
+    base-port: 33500
+  client:
+    egress: 127.0.0.1:0
+    initial-snapshot-seconds: 60
+server:
+  address: 127.0.0.1
+---
+spring.config.activate.on-profile: gateway
+server.port: 18331
+trading.access-log:
+  request-enabled: true
+  request-allowlist: ["/cluster/status", "/orders/cancel"]
+  request-max-bytes: 2048
+---
+spring.config.activate.on-profile: node-0
+server.port: 18332
+---
+spring.config.activate.on-profile: node-1
+server.port: 18333
+---
+spring.config.activate.on-profile: node-2
+server.port: 18334
